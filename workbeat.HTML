@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>WorkHub - Биржа фриланса | Наймите лучших специалистов</title>
+    <!-- Подключение Font Awesome 6 (бесплатные иконки) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Шрифт Google Fonts: Inter + Fallback -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #c71800;
+            color: #60c005d2;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header / Навигация */
+        .navbar {
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+            background: rgba(255,255,255,0.96);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 16px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0f2b3d, #1e6f5c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .logo i {
+            background: none;
+            color: #1e6f5c;
+            margin-right: 6px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #334155;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #1e6f5c;
+        }
+
+        .btn-outline {
+            border: 1.5px solid #cbd5e1;
+            padding: 8px 20px;
+            border-radius: 40px;
+            background: transparent;
+            font-weight: 600;
+        }
+
+        .btn-outline:hover {
+            border-color: #1e6f5c;
+            background: #f0fdf9;
+        }
+
+        .btn-primary {
+            background: #1e6f5c;
+            color: white !important;
+            padding: 8px 24px;
+            border-radius: 40px;
+            transition: 0.2s;
+            box-shadow: 0 2px 5px rgba(30,111,92,0.2);
+        }
+
+        .btn-primary:hover {
+            background: #0f5a49;
+            transform: translateY(-1px);
+        }
+
+        /* Hero секция */
+        .hero {
+            padding: 70px 0 60px;
+            background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+        }
+
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 48px;
+            justify-content: space-between;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #0f2b3d, #2c7a64);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #475569;
+            margin-bottom: 32px;
+            max-width: 550px;
+        }
+
+        .search-bar {
+            background: white;
+            border-radius: 60px;
+            padding: 6px 6px 6px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 15px 35px -12px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+        }
+
+        .search-bar i {
+            color: #94a3b8;
+            font-size: 1.2rem;
+        }
+
+        .search-bar input {
+            flex: 1;
+            border: none;
+            padding: 14px 0;
+            font-size: 1rem;
+            outline: none;
+            background: transparent;
+        }
+
+        .search-bar button {
+            background: #1e6f5c;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .hero-stats {
+            margin-top: 40px;
+            display: flex;
+            gap: 32px;
+        }
+
+        .stat span {
+            font-weight: 800;
+            font-size: 1.5rem;
+            display: block;
+            color: #0f172a;
+        }
+
+        /* Featured work / категории */
+        .categories {
+            padding: 70px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 48px;
+        }
+
+        .cat-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        .cat-card {
+            background: #f8fafc;
+            padding: 28px 24px;
+            border-radius: 32px;
+            text-align: center;
+            flex: 1 1 180px;
+            transition: 0.2s ease;
+            border: 1px solid #eef2ff;
+            cursor: default;
+        }
+
+        .cat-card i {
+            font-size: 2.5rem;
+            color: #1e6f5c;
+            margin-bottom: 16px;
+        }
+
+        .cat-card h4 {
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .cat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px -12px rgba(0,0,0,0.1);
+            border-color: #cbd5e1;
+        }
+
+        /* Проекты / лента фриланс-задач */
+        .projects {
+            background: #f1f5f9;
+            padding: 70px 0;
+        }
+
+        .project-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 28px;
+            margin-top: 20px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            transition: 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            border: 1px solid #e9edf2;
+        }
+
+        .project-card:hover {
+            transform: scale(1.01);
+            border-color: #cbd5e6;
+            box-shadow: 0 20px 25px -12px rgba(0,0,0,0.08);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .budget {
+            background: #e6f7f2;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #1e6f5c;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .project-desc {
+            color: #475569;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            display: -webkit-box;
+            line-clamp: 2;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 24px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .freelancer {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-top: 1px solid #edf2f7;
+            padding-top: 16px;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(145deg, #cbd5e6, #b9c2d4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #1e293b;
+        }
+
+        /* Преимущества */
+        .advantages {
+            padding: 70px 0;
+            background: white;
+        }
+
+        .adv-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+        }
+
+        .adv-card {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .adv-card i {
+            font-size: 2.8rem;
+            background: #eef2ff;
+            padding: 18px;
+            border-radius: 40px;
+            color: #1e6f5c;
+            margin-bottom: 20px;
+        }
+
+        /* Футер */
+        footer {
+            background: #0f172a;
+            color: #cbd5e6;
+            padding: 50px 0 30px;
+        }
+
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col p {
+            margin-top: 12px;
+            max-width: 260px;
+        }
+
+        .footer-col a {
+            display: block;
+            color: #cbd5e6;
+            text-decoration: none;
+            margin: 12px 0;
+            transition: 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid #1e2a44;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 780px) {
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .search-bar {
+                border-radius: 32px;
+                flex-direction: column;
+                background: #fff;
+                align-items: stretch;
+                padding: 16px;
+            }
+            .search-bar button {
+                width: 100%;
+            }
+            .hero-stats {
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <div class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-bezier-curve"></i> WorkHub
+            </div>
+            <div class="nav-links">
+                <a href="#">Проекты</a>
+                <a href="#">Фрилансеры</a>
+                <a href="#">Как работает</a>
+                <a href="#" class="btn-outline">Войти</a>
+                <a href="#" class="btn-primary">Регистрация</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h1>Наймите лучших <br> фрилансеров</h1>
+                <p>Тысячи проверенных экспертов в IT, дизайне, маркетинге и других сферах. Быстро, безопасно и удобно.</p>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Найти проект или специалиста... (например: разработка сайта)">
+                    <button>Найти</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat"><span>5K+</span>Проектов</div>
+                    <div class="stat"><span>2K+</span>Фрилансеров</div>
+                    <div class="stat"><span>98%</span>Довольных клиентов</div>
+                </div>
+            </div>
+            <div class="hero-text" style="flex:0.8;">
+                <img src="https://placehold.co/500x400/eef2ff/1e6f5c?text=Freelance+illustration" alt="Работа фриланс" style="width:100%; border-radius: 48px;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Категории услуг -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Популярные категории</h2>
+            <div class="cat-grid">
+                <div class="cat-card"><i class="fas fa-code"></i><h4>Веб разработка</h4><p>120 проектов</p></div>
+                <div class="cat-card"><i class="fas fa-pen-nib"></i><h4>Дизайн</h4><p>87 проектов</p></div>
+                <div class="cat-card"><i class="fas fa-chart-line"></i><h4>Маркетинг</h4><p>64 проекта</p></div>
+                <div class="cat-card"><i class="fas fa-mobile-alt"></i><h4>Мобильные приложения</h4><p>44 проекта</p></div>
+                <div class="cat-card"><i class="fas fa-database"></i><h4>Data Science</h4><p>31 проект</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Список свежих проектов (фриланс задания) -->
+    <section class="projects">
+        <div class="container">
+            <h2 class="section-title">🔥 Свежие проекты</h2>
+            <div class="project-list">
+                <!-- Карточка 1 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <span class="budget"><i class="fas fa-tag"></i> 1200$</span>
+                        <span>⏱ Срочно</span>
+                    </div>
+                    <div class="project-title">Разработка Landing Page для стартапа</div>
+                    <div class="project-desc">Нужен опытный фронтенд разработчик для создания современного лендинга с анимацией. HTML/CSS/JS + адаптив.</div>
+                    <div class="tags"><span class="tag">HTML/CSS</span><span class="tag">JS</span><span class="tag">Figma</span></div>
+                    <div class="freelancer">
+                        <div class="avatar">JD</div>
+                        <div><strong>Дмитрий К.</strong> <span style="font-size:0.75rem;">⭐ 4.9</span></div>
+                        <div style="margin-left: auto;"><i class="far fa-bookmark"></i></div>
+                    </div>
+                </div>
+                <!-- Карточка 2 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <span class="budget"><i class="fas fa-tag"></i> 750$</span>
+                        <span>⏱ 3 дня</span>
+                    </div>
+                    <div class="project-title">Логотип и брендбук для эко-бренда</div>
+                    <div class="project-desc">Разработка уникального логотипа, выбор цветов, шрифтов. Креативный дизайнер с портфолио.</div>
+                    <div class="tags"><span class="tag">логотип</span><span class="tag">брендинг</span><span class="tag">Adobe AI</span></div>
+                    <div class="freelancer">
+                        <div class="avatar">AM</div>
+                        <div><strong>Анна М.</strong> <span style="font-size:0.75rem;">⭐ 5.0</span></div>
+                    </div>
+                </div>
+                <!-- Карточка 3 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <span class="budget"><i class="fas fa-tag"></i> 2500$</span>
+                        <span>🏆 Топ-проект</span>
+                    </div>
+                    <div class="project-title">Мобильное приложение React Native</div>
+                    <div class="project-desc">Доработка существующего приложения доставки. Интеграция с API, карты, push-уведомления.</div>
+                    <div class="tags"><span class="tag">React Native</span><span class="tag">Node.js</span><span class="tag">MongoDB</span></div>
+                    <div class="freelancer">
+                        <div class="avatar">IV</div>
+                        <div><strong>Илья В.</strong> <span style="font-size:0.75rem;">⭐ 4.8</span></div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 48px;">
+                <a href="#" style="display: inline-block; background: transparent; border: 2px solid #1e6f5c; padding: 12px 28px; border-radius: 60px; font-weight: 600; color:#1e6f5c; text-decoration: none;">Смотреть все проекты →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества платформы -->
+    <section class="advantages">
+        <div class="container">
+            <h2 class="section-title">Почему WorkHub?</h2>
+            <div class="adv-grid">
+                <div class="adv-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Безопасная сделка</h3>
+                    <p>Гарантируем оплату через эскроу-сервис и защиту каждой стороны.</p>
+                </div>
+                <div class="adv-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>Поддержка 24/7</h3>
+                    <p>Наша команда поможет решить любой вопрос в чате и по телефону.</p>
+                </div>
+                <div class="adv-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Быстрый старт</h3>
+                    <p>Начните работу через 5 минут после регистрации — без сложных проверок.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="color:white; background: none; -webkit-background-clip: unset; background-clip: unset;">WorkHub</div>
+                    <p>Крупнейшая биржа фриланса в СНГ и Европе. Сотни выполненных проектов каждый день.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Фрилансерам</h4>
+                    <a href="#">Как начать зарабатывать</a>
+                    <a href="#">Топ вакансий</a>
+                    <a href="#">Повышение рейтинга</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Заказчикам</h4>
+                    <a href="#">Разместить проект</a>
+                    <a href="#">Проверенные специалисты</a>
+                    <a href="#">Юридическая помощь</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <a href="#"><i class="fab fa-telegram"></i> Telegram</a>
+                    <a href="#"><i class="fab fa-vk"></i> ВКонтакте</a>
+                    <a href="mailto:support@workhub.ru">support@workhub.ru</a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2025 WorkHub — биржа фриланса. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
